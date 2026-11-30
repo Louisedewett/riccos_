@@ -4,99 +4,56 @@
 
 /* --- HERO SEKTION --- */
 .hero {
-  position: relative;
-  width: 100%;
-  height: 100svh;
-  min-height: 580px;
+  background-color: var(--havremaelk);
+  padding-top: 108px;
+  padding-bottom: 20px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
 }
 
-.hero-media {
-  position: absolute;
-  top: 0;
-  left: 0;
+.hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-left h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2rem; /* 32px Mobile Display */
+  line-height: 1.2;
+  color: var(--pumpkin-spice);
+  margin-bottom: 20px;
+}
+
+.hero-left p {
+  color: var(--kaffe);
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.45) 100%);
-  z-index: 2;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 3;
-  height: 100%;
-  padding-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: stretch;
-}
-
-.hero-text {
+  max-width: 310px;
+  margin: 0 0 28px 0;
   text-align: left;
-  align-self: flex-start;
-  margin-bottom: 56px;
 }
 
-.hero-text h2 {
-  color: var(--havremaelk);
-  line-height: 1.35;
-}
-
-.hero-bottom {
+.hero-buttons {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
 }
 
-.scroll-arrow {
-  position: relative;
-  color: var(--havremaelk);
-  text-decoration: none;
-  display: inline-grid;
-  place-items: center;
-  min-width: 120px;
-  height: 26px;
-  cursor: pointer;
+.hero-right {
+  width: 100%;
 }
 
-.scroll-text,
-.scroll-arrow svg {
-  grid-area: 1 / 1;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-.scroll-text {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(4px);
-}
-
-.scroll-arrow:hover .scroll-text {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scroll-arrow:hover svg {
-  opacity: 0;
-  transform: translateY(-4px);
+.hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ==========================================
@@ -116,18 +73,22 @@
 }
 
 .about-content {
-  text-align: center;
-  max-width: 280px;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  text-align: left;
 }
 
 .about-content h2 {
   text-transform: uppercase;
+  text-align: center;
   margin-bottom: 18px;
   color: var(--kaffe);
 }
 
 .about-content p {
   color: var(--kaffe);
+  text-align: left;
   margin-bottom: 16px;
 }
 
@@ -244,10 +205,10 @@
 }
 
 .location-address {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.875rem;
-  line-height: 1.2;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.875rem; /* 14px Mobile Body */
+  line-height: 1.5;
   color: var(--havremaelk);
   margin: 0;
 }
@@ -262,7 +223,9 @@
 }
 
 .locations-footer {
+  width: 100%;
   max-width: 310px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -270,6 +233,7 @@
 }
 
 .locations-footer p {
+  width: 100%;
   color: var(--kaffe);
   text-align: left;
 }
@@ -316,7 +280,9 @@
 
 .klima-content p {
   color: var(--havremaelk);
+  width: 100%;
   max-width: 310px;
+  margin: 0 auto;
   text-align: left;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
 }
@@ -435,35 +401,53 @@
    DESKTOP (min-width: 768px) - 12-KOLONNERS GRID
    ========================================== */
 @media (min-width: 768px) {
-  /* Hero på 12-kolonners grid */
-  .hero-content {
+  /* Hero på 12-kolonners grid — display-teksten flugter 100% med .about-content nedenunder */
+  .hero {
+    padding-top: 86px;
+    padding-bottom: 0;
+  }
+
+  .hero-grid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gap);
-    align-content: end;
-    align-items: stretch;
-    padding-bottom: 35px;
+    align-items: center;
+    max-width: var(--grid-max-width);
+    padding-right: 0;
   }
 
-  .hero-text {
-    grid-column: 1 / 7;
-    text-align: left;
-    margin-bottom: 110px;
+  .hero-left {
+    grid-column: 2 / 7;
+    margin-left: -48px;
+    padding: 40px 0;
   }
 
-  .hero-bottom {
-    grid-column: 1 / -1;
-    justify-self: center;
-    gap: 24px;
+  .hero-left h1 {
+    font-size: 5rem; /* 80px Desktop Display */
+    line-height: 1.15;
+    margin-bottom: 24px;
   }
 
-  .scroll-arrow {
-    min-width: 130px;
-    height: 28px;
+  .hero-left p {
+    max-width: 400px;
+    margin: 0 0 36px 0;
   }
 
-  .scroll-text {
-    font-size: 0.9rem;
+  .hero-buttons {
+    flex-wrap: nowrap;
+    gap: 18px;
+  }
+
+  .hero-right {
+    grid-column: 7 / 13;
+    width: calc(100% + max(0px, (100vw - var(--grid-max-width)) / 2));
+    min-width: 0;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   /* Mærk Riccos på 12-kolonners grid — 160px afstand til nabo-sektioner */
@@ -479,13 +463,18 @@
   }
 
   .about-content {
-    grid-column: 1 / 4;
+    grid-column: 2 / 5;
+    margin-left: -48px;
     text-align: left;
     max-width: 100%;
   }
 
+  .about-content h2 {
+    text-align: left;
+  }
+
   .carousel-wrapper {
-    grid-column: 5 / 13;
+    grid-column: 6 / 13;
     width: calc(100% + ((100vw - 100%) / 2));
     margin-left: 0;
   }
@@ -529,11 +518,12 @@
   }
 
   .location-info h2 {
-    font-size: 2rem;
+    font-size: 2rem; /* 32px Desktop H2 */
   }
 
   .location-address {
-    font-size: 1.25rem;
+    font-size: 1.125rem; /* 18px Desktop Body */
+    line-height: 1.5;
   }
 
   .locations-footer {
@@ -693,5 +683,35 @@
 
   .insta-card:hover .insta-img {
     transform: scale(1.03);
+  }
+}
+
+/* ==========================================
+   FLOATING SIDEBAR "RICCOS" VED SCROLL
+   ========================================== */
+#heroRiccos {
+  display: inline-block;
+}
+
+.floating-riccos {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .floating-riccos {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--pumpkin-spice);
+    transform-origin: center center;
+    pointer-events: none;
+    user-select: none;
+    z-index: 999;
+    will-change: transform, opacity;
   }
 }
